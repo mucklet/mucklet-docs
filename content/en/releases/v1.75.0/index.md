@@ -2,7 +2,7 @@
 title: "Release v1.75.0 – Analytics server"
 linkTitle: "v1.75.0 – Analytics server"
 slug: "v1.75.0"
-date: 2026-12-04T18:31:00+02:00
+date: 2026-12-05T12:00:00+02:00
 description: "Centralized analytics for activity reports."
 release: "v1.75.0"
 draft: false
