@@ -8,9 +8,9 @@ release: "v1.75.0"
 draft: false
 ---
 
-How many character have been active the last month, which rooms are most
-popular, or how a big of a percentage are marked as away during a day? These are
-things that the new analytics server may answer.
+How many characters have been active over the last month, which rooms are most
+popular, and what percentage are marked as away during a day? These are
+questions that the new analytics server may answer.
 
 (And no, we still don't store any communication!)
 
@@ -18,25 +18,25 @@ things that the new analytics server may answer.
 
 ### Analytics server
 
-Whenever a character's state changes - they wake up, they move to a different
-room, or they are set as _away_ - that change has been stored in the realm
+Whenever a character's state changes - they wake up, move to a different
+room, or are set as _away_ - that change is stored in the realm
 database.
 
 Years of stored character states have caused the realm database(s) to grow large
-and cumbersome, which has lead to slow restarts. To solve it, a new central
+and cumbersome, which has led to slow restarts. To address this, a new central
 analytics server has been created.
 
 Each realm will transfer its old state history to the new analytics server,
-which will leave the individual realm databases more managable and quicker to
+leaving the individual realm databases more manageable and quicker to
 restart, restore, and boot - a necessity for multi-realm functionality.
 
 And in time, we will have nice graphs as well!
 
 > [!NOTE]
 >
-> The analytics server only stores some a subset of the character states, such as name, idle level, or current room.
+> The analytics server stores only a subset of character states, such as name, idle level, or current room.
  >
-> **No communication (except mail) is stored. Ever.**
+> **No communication is stored. Ever. [^1]**
 
 ## Improvements
 
@@ -51,13 +51,15 @@ database performance.
 
 ### MSSP service stuck in loop
 
-The mssp service could end up in a loop that drains all CPU. This has been fixed.
+The MSSP service could end up in a loop that consumes all available CPU. This has been fixed.
 
 ### Script timers not firing
 
-A race condition bug has caused database index corruption, which has lead to
+A race condition caused database index corruption, which led to
 issues such as script timers not firing, and script commands not registering
 properly.
 
-The bug will be fixed in upcoming release, but the affected realm has
-had its indexes rebuilt in the meanwhile.
+The bug will be fixed in a future release, but the affected realm has
+had its indexes rebuilt in the meantime.
+
+[^1]: Ordinary communication is not persisted by default. Exceptions include in-game mail, which requires storage, and user reports in which a player has shared communication logs with the moderators. For more details, see Mucklet's [Privacy Policy](https://mucklet.com/policy/privacy.html).
