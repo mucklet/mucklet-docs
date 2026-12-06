@@ -12,8 +12,6 @@ How many characters have been active over the last month, which rooms are most
 popular, and what percentage are marked as away during a day? These are
 questions that the new analytics server may answer.
 
-(And no, we still don't store any communication!)
-
 ## Features
 
 ### Analytics server
