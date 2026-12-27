@@ -38,7 +38,7 @@ And in time, we will have nice graphs as well!
 
 ## Improvements
 
-### MSSP service stuck in loop
+### Database maintenance
 
 A new realm database maintenance feature has been added which will help improve
 database performance.
